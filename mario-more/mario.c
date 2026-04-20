@@ -1,6 +1,8 @@
-#include "stdio.h"
+//this code written by umutkilicaslan for cs50x project.
 
-void    trimaker(int n)
+#include "stdio.h"
+#include "cs50.h"
+void    pyramide(int n)
 {
 
     //rd means row and dash counter. rows and dashes icnrese paralel
@@ -19,8 +21,8 @@ int rd = 1;
             sp++;
         }
         //two empty space before other triangle
-        printf(" ");
-        printf(" ");
+        printf("  ");
+        //for the other side of pyramide
         sp = 0;
         while (sp <= n)
         {
@@ -28,16 +30,20 @@ int rd = 1;
                 printf("#");
             sp++;
         }
-        
-        
-
     printf("\n");
     rd++;
     }
 }
 
 
-int main(void)
+int    main(void)
 {
-    trimaker(33);
+int h = get_int("height:");
+    while (h <= 0)
+    {
+        printf("height should be bigger than 0\n");
+        h = get_int("height:");
+    }
+    pyramide(h);
 }
+

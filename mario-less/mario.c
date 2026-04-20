@@ -1,16 +1,18 @@
-//this code written by umutkilicaslan.
-
+//this code written by umutkilicaslan for cs50x project.
+                         
+#include "cs50.h"
 #include "stdio.h"
 
-void    pyramide(int n)
+void pyramide(int n)
 {
 
-    //rd means row and dash number
-int rd = 1;
-//row and dash n ye eşit olana kadar devam et
+    // rd means row and dash number because every n row has n dash
+    int rd = 1;
+    // loop till row and dash equal to n 
     while (rd <= n)
     {
-        //sp is the number of space
+    
+        // sp is the number of space
         int sp = 0;
         while (sp < n)
         {
@@ -18,17 +20,21 @@ int rd = 1;
                 printf(" ");
             else
                 printf("#");
-        sp++;
+            sp++;
         }
 
-    printf("\n");
-    rd++;
+        printf("\n");
+        rd++;
     }
 }
 
-
 int main(void)
 {
-    pyramide(33);
-
+    int h = get_int("height:");
+    while (h <= 0)
+    {
+        printf("height should be bigger than 0\n");
+        h = get_int("height:");
+    }
+    pyramide(h);
 }
